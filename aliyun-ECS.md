@@ -106,6 +106,7 @@ $ sudo service ssh restart
 /etc/ssh/sshd_config
 PermitRootLogin no
 ```
+#### 使用AMH主机面板安装 LNMP/Nginx
 
 
 #### 安装 Nginx
