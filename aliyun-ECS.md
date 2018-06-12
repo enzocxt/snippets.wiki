@@ -64,6 +64,7 @@ $ ssh-agent bash
 $ ssh-add -l
 ```
 4,
+```
 创建好密钥后到.ssh目录下创建一个 config 文件，配置参考：
 # github
 Host github.com
@@ -77,8 +78,9 @@ Host aliyun
     HostName 47.97.173.65
     User tao
 设置好之后就可以使用命令 $ ssh aliyun 来登录该 IP 指向的服务器了
-
+```
 5,
+```
 修改 SSH 的配置文件了
 /etc/ssh/sshd_config
 # 修改4个属性并去掉#号。
@@ -92,19 +94,22 @@ Disconnected:No supported authentication methods available
 修改文件 /etc/ssh/sshd_config （有时可能也要修改 /etc/ssh/ssh_config）
 PasswordAuthentication yes
 -----------------------------------------------------------------
-
+```
 6,
+```
 重启ssh服务
 $ sudo service ssh restart
-
+```
 7,（可选）
+```
 如果普通用户能够使用 ssh 登录到服务器，则可以禁用 root 用户登录
 /etc/ssh/sshd_config
 PermitRootLogin no
- */
+```
 
 
-/** 安装 Nginx
+#### 安装 Nginx
+```
 安装 Nginx
 $ sudo apt-get update
 $ sudo apt-get install nginx
@@ -118,10 +123,8 @@ $ sudo apt-get -y install php7.0-fpm php-mysql
 php-fpm 是一个 PHP FastCGI 管理器，是 PHP 源码的一个补丁
 旨在将 FastCGI 进程管理整合进 PHP 中
 新版 PHP 已经集成 php-fpm
- */
-
-
-/**
+```
+```
 在阿里云 ECS 服务器上安装 vsftpd 搭建 FTP 服务器
 # apt-get install vsftpd
 
@@ -139,7 +142,7 @@ ftpusers 里面装着本地用户列表，它的限制最大，是一个黑名�
 使用root登录，即黑名单。因此如果你想要使用root账号来进行FTP登录，则需要在ftpusers文件中的
 root前面加上#号，表示允许root用户作为FTP账号来登录。一般建议创建一个新的账号作为FTP账号。
 3，/etc/user_list 或 /etc/vsftpd/user_list （没有这两个文件）
-
+```
 为FTP服务器添加指定账号
 1.假设我的网站根目录 /var/www/html，并且我想用 webFTP 作为账号，password 作为密码。
 2.使用命令添加账号以及赋予权限。
@@ -153,11 +156,11 @@ root前面加上#号，表示允许root用户作为FTP账号来登录。一般�
 
 Filezilla 连接时出现 530 Login incorrect 错误
 编辑文件 /etc/pam.d/vsftpd
-注释禁用一下内容
-#auth required pam_shells.so
+注释禁用一下内容 auth required pam_shells.so
 
 ---------------------------------- error -------------------------------------
-??? sudo: unable to resolve host iZwz9auskg5pl2ssika93sZ
+```
+sudo: unable to resolve host iZwz9auskg5pl2ssika93sZ
 在 /etc/hosts 中添加一行：127.0.0.1 iZwz9auskg5pl2ssika93sZ
 https://askubuntu.com/questions/59458/error-message-sudo-unable-to-resolve-host-user
 
@@ -169,3 +172,4 @@ https://askubuntu.com/questions/59458/error-message-sudo-unable-to-resolve-host-
 500 OOPS: run two copies of vsftpd for IPv4 and IPv6
 500 OOPS: could not bind listening IPv4 socket
 500 OOPS: vsftpd: not configured for standalone, must be started from inetd
+```
