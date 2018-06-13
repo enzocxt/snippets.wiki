@@ -152,7 +152,24 @@ server {
         }
 }
 ```
-这里的 root 字段最好写在 location 字段的外边，防止出现无法加载 css、js 的情况。因为 css、js 的加载并不是自动的，nginx 无法执行，需要额外的配置来返回资源，所以，对于静态页面的部署，这样做是最为方便的。  
+这里的 root 字段最好写在 location 字段的外边，防止出现无法加载 css、js 的情况。因为 css、js 的加载并__不是自动__的，nginx 无法执行，需要额外的配置来返回资源，所以，对于静态页面的部署，这样做是最为方便的。  
+
+这里对 root 作进一步解释，例如在服务器上有`/home/zhihu/`目录，其下有 index.html 文件和 css/ 以及 img/，`root /home/zhihu/;`就指定服务器加载资源时是在`/home/zhihu/`下查找。  
+
+其次，location 后的匹配分多种，其各种分配方式优先级也各不相同。这里列举一精确匹配的例子：
+```
+server {
+        listen 80;               
+        server_name _;           
+        root /home/zhihu/;    
+
+        location = /zhihu {
+            rewrite ^/.* / break;
+            try_files index.html =404;
+        }
+}
+```
+此时，访问｀www.example.com/zhihu｀就会加载 zhihu.html 出来了。由于 location 的精确匹配，只有访问`www.example.com/zhihu`这个路由时才会正确响应，而且此时要通过 rewrite 正则匹配，把`/zhihu`解析替换成换来的`/`。
 
 Nginx 配置的核心是定义要处理的 URL 以及如何响应这些 URL 请求，即定义一系列的虚拟服务器（Virtual Servers）控制对来自特定域名或者 IP 的请求的处理。  
 每一个虚拟服务器定义一系列的 location 控制处理特定的 URI 集合。每一个 location 定义了对映射到自己的请求的处理场景，可以返回一个文件或者代理此请求。  
@@ -168,8 +185,30 @@ $ ln -s /etc/nginx/sites-available/demoooi.com /etc/nginx/sites-enabled/demoooi.
 修改新站点配置: `listen 80 default_server`;  
 改成: `listen 80`; 注意: default_server 是设置默认站点的，我们新建立的站点不需要  
 `root /var/www/html`改成: `root /web/www/demoooi`  (写你自己的网站目录)  
-`server_name _;`改成：`server_name demoooi.cc www.demoooi.cc`（加上 www.demoooi.cc 保证访问带 www 的网址时也能使用该配置）  
-重启nginx服务: `sudo nginx -s reload`
+`server_name _;`改成：`server_name demoooi.cc www.demoooi.cc`（加上 www.demoooi.cc 保证访问带 www 的网址时也能使用该配置）
+```
+server {
+        listen 80;
+        server_name demoooi.cc www.demoooi.cc;
+        root /web/www/demoooi/;
+        ...
+}
+```  
+重启nginx服务: `sudo nginx -s reload`  
+
+#### 一个例子
+首先创建一个目录，例如：`/home/ubuntu/website`。然后在这个文件夹下可以放置你需要部署的静态页面文件，例如 website 文件夹下我有 google、zhihu、fenghuang 这三个文件夹，其中 server 字段配置如下：
+```
+server {
+        listen 80;
+        server_name _;
+        root /home/ubuntu/website;
+        index index.html;
+}
+```
+这样配置的话，例如当你访问｀www.showzeng.cn/google/｀时，nginx 就会去 website 目录下的 google 文件夹下寻找到 index.html 并把 google 页面返回，同理，访问｀www.showzeng.cn/zhihu/｀时，会寻找到 zhihu 文件夹下的 index.html 并把 zhihu 页面返回。  
+而在 zhihu、google 、fenghuang 文件夹的同级目录上，再添加你的域名首页 index.html 时，访问 www.example.com 时就会返回了。  
+这里唯一美中不足的是，访问域名中`www.showzeng.cn/zhihu`末尾会自动加上 / ，在浏览器中按 F12 调试会发现`www.showzeng.cn/zhihu`为 301 状态码，因为 index.html 是在 zhihu/ 文件夹下，所以在搜索过程中会重定向到`www.showzeng.cn/zhihu/`，起初我是接受不了的，那一 / 看起来太难受了，但是只要一想到要一个一个 location 字段去匹配，我一下子就接受了。    
 #### Errors
 `$ nginx`初次运行会出现如下错误  
 `nginx: [emerg] bind() to 0.0.0.0:80 failed (13: Permission denied)`  
