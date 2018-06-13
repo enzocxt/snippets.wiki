@@ -64,6 +64,96 @@ Ubuntu apt-get 安装后的默认文件结构：
 ```
 #### 配置
 [配置参考链接](https://lufficc.com/blog/nginx-for-beginners)  
+nginx.conf 中的配置信息，根据其逻辑上的意义，进行了分类，也就是分成了多个作用域，或者称之为配置指令上下文。不同的作用域含有一个或者多个配置项。其中每个配置项由配置指令和指令参数构成，形成一个键值对。  
+```
+user www-data;    # 运行 nginx 的所属组和所有者
+worker_processes 1;    # 开启一个 nginx 工作进程,一般 CPU 几核就写几
+pid /run/nginx.pid;    # pid 路径
+
+events {
+        worker_connections 768;    # 一个进程能同时处理 768 个请求
+        # multi_accept on;
+}
+
+# 与提供 http 服务相关的配置参数，一般默认配置就可以，主要配置在于 http 上下文里的 server 上下文
+http {
+        ##
+        # Basic Settings
+        ##
+        ... 此处省略通用默认配置
+
+        ##
+        # Logging Settings
+        ##
+        ... 此处省略通用默认配置
+
+        ##
+        # Gzip Settings
+        ##
+        ... 此处省略通用默认配置
+        
+        ##
+        # nginx-naxsi config
+        ##
+        ... 此处省略通用默认配置
+
+        ##
+        # nginx-passenger config
+        ##
+        ... 此处省略通用默认配置
+
+        ##
+        # Virtual Host Configs
+        ##
+        ... 此处省略通用默认配置
+
+        # 此时，在此添加 server 上下文，开始配置一个域名，一个 server 配置段一般对应一个域名
+        server {
+                listen 80;               # 监听本机所有 ip 上的 80 端口
+                server_name _;           # 域名：www.example.com 这里 "_" 代表获取匹配所有
+                root /home/filename/;    # 站点根目录
+
+                location / {             # 可有多个 location 用于配置路由地址
+                        try_files index.html =404;
+                }
+}
+
+# 邮箱的配置，因为用不到，所以把这个 mail 上下文给注释掉
+#mail {
+#       # See sample authentication script at:
+#       # http://wiki.nginx.org/ImapAuthenticateWithApachePhpScript
+#       
+#       # auth_http localhost/auth.php;
+#       # pop3_capabilities "TOP" "USER";
+#       # imap_capabilities "IMAP4rev1" "UIDPLUS";
+#     
+#       server {
+#               listen      localhost:110;
+#               protocol    pop3;
+#               proxy       on;
+#       }
+#
+#       server {
+#               listen      localhost:143;
+#               protocol    imap;
+#               proxy       on;
+#       }
+#}
+```
+这里需要注意的是 http 上下文里的 server 上下文。
+```
+server {
+        listen 80;               # 监听本机所有 ip 上的 80 端口
+        server_name _;           # 域名：www.example.com 这里 "_" 代表获取匹配所有
+        root /home/filename/;    # 站点根目录
+
+        location / {             # 可有多个 location 用于配置路由地址
+            try_files index.html =404;
+        }
+}
+```
+这里的 root 字段最好写在 location 字段的外边，防止出现无法加载 css、js 的情况。因为 css、js 的加载并不是自动的，nginx 无法执行，需要额外的配置来返回资源，所以，对于静态页面的部署，这样做是最为方便的。  
+
 Nginx 配置的核心是定义要处理的 URL 以及如何响应这些 URL 请求，即定义一系列的虚拟服务器（Virtual Servers）控制对来自特定域名或者 IP 的请求的处理。  
 每一个虚拟服务器定义一系列的 location 控制处理特定的 URI 集合。每一个 location 定义了对映射到自己的请求的处理场景，可以返回一个文件或者代理此请求。  
 复制默认设置文件 default 来创建一份配置给新的网站  
