@@ -52,11 +52,11 @@ Nginx 及其模块的工作方式由配置文件确定。默认情况下，配�
 * sbin（主程序 nginx 目录）
 
 Ubuntu apt-get 安装后的默认文件结构：  
-1 所有的配置文件都在`/etc/nginx`下，并且每个虚拟主机已经安排在了`/etc/nginx/sites-available`下
-2 程序文件在`/usr/sbin/nginx`
-3 日志放在了`/var/log/nginx`中
-4 并已经在`/etc/init.d/`下创建了启动脚本 nginx (该目录中放的是所有开机自动运行的程序)
-5 默认的虚拟主机的目录设置在了`/var/www/nginx-default`(有的版本，默认的虚拟主机的目录设置在了`/var/www`, 请参考`/etc/nginx/sites-available`里的配置)
+1. 所有的配置文件都在`/etc/nginx`下，并且每个虚拟主机已经安排在了`/etc/nginx/sites-available`下
+2. 程序文件在`/usr/sbin/nginx`
+3. 日志放在了`/var/log/nginx`中
+4. 并已经在`/etc/init.d/`下创建了启动脚本 nginx (该目录中放的是所有开机自动运行的程序)
+5. 默认的虚拟主机的目录设置在了`/var/www/nginx-default`(有的版本，默认的虚拟主机的目录设置在了`/var/www`, 请参考`/etc/nginx/sites-available`里的配置)
 
 当 Nginx 进程运行时，PID 号默认存放在`/prefix/nginx/logs/nginx.pid`或`/run/nginx.pid`文件中。因此若改用 kill 命令，也可以根据 nginx.pid 文件中的 PID 号来进行控制。
 ```
