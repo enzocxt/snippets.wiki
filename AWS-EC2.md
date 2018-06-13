@@ -35,6 +35,7 @@ root@ip-172-31-8-240:/#
 成功切换到 root 用户
 
 ssh 配置参考阿里云  
+复制 authorized_keys 到`/root/.ssh/`目录之后，使用 root 登录可能会遇到问题：`Please login as the user "ubuntu" rather than the user "root"`。这个限制是亚马逊在你通过 ubuntu 创建 root 用户时对使用 ssh 登录 root 用户添加的限制。可以在复制到`/root/.ssh/authorized_keys`的文件中的限制去掉。然后就可以使用 root 用户登录 ssh 了。  
 
 安装 Nginx MySQL PHP 参考阿里云  
 MySQL ROOT 管理用户密码为常用七位密码，如忘记查找 1password。  
