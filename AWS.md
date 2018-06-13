@@ -1,4 +1,19 @@
 ### 基本信息
+#### 创建新的服务器
+Launch Instance 之后要使用 ssh key pair，可以使用 AWS 创建新的秘钥对，也可以上传导入本机已有的。(最好在每次创建新实例之前，亚马逊控制台中已经有密钥对存在，否则创建的新实例没有绑定密钥对会很麻烦！！！)  
+在亚马逊云的 console 中找到实例，然后拖动实例状态窗口到最后的 Security Groups 点击打开安全组设置。然后添加响应的安全组，比如 HTTP 协议，ssh 协议等。  
+`Public IP: 35.177.211.245`  
+`Public DNS: ec2-35-177-211-245.eu-west-2.compute.amazonaws.com`  
+`Instance ID: i-01fc9097a5e69e393`  
+第一次登录可能会出现如下错误：
+```
+$ ssh ubuntu@aws
+...
+Permission denied (publickey).
+```
+原因可能是本机(使用 ssh 命令链接服务器的计算机)未将该密钥对注册，导致使用 ssh 命令时在本机找不到密钥。  
+
+旧的 AWS 服务器：  
 `Public IP: 35.177.247.45`  
 `Public DNS: ec2-35-177-247-45.eu-west-2.compute.amazonaws.com`  
 `Instance ID: i-04878b9f4421cb3fd`  
