@@ -218,7 +218,7 @@ server {
 如果出现 `error: unable to resolve host iZbp173u19jo8mtw11n3csZ`，[参考](https://askubuntu.com/questions/59458/error-message-sudo-unable-to-resolve-host-user)  
 ### PHP
 [参考博客](https://blog.izgq.net/archives/895/)  
-Nginx 本身不支持 PHP 等语言，但是它可以通过 FastCGI 来将请求扔给某些语言或框架处理。在 Nginx 的配置中将 .php 结尾的请求通过 FashCGI 交给 PHP-FPM 处理，PHP-FPM是PHP的一个FastCGI管理器。  
+Nginx 本身不支持 PHP 等语言，但是它可以通过 FastCGI 来将请求扔给某些语言或框架处理。在 Nginx 的配置中将 .php 结尾的请求通过 FastCGI 交给 PHP-FPM 处理，PHP-FPM是PHP的一个FastCGI管理器。  
 #### fastcgi_param
 一般用法：`fastcgi_param parameter value [if_not_empty]`；  
 parameter 为当前 fastcgi 协议请求的参数名，value 为 Nginx 要设定此参数的参数值。这个 value 可以是一个固定的值，也可以是一个变量。
@@ -249,6 +249,10 @@ location ~ \.php$ {
     include fastcgi.conf;
 }
 ```
+##### 502 Bad Gateway
+修改 php 的配置之后，还是可能出现`502 Bad Gateway`错误。这个错误的原因是 php-fpm 的设置没有监听本地9000端口。在 php-fpm 的配置文件`/etc/php/7.0/fpm/pool.d/www.conf`中将`listen = /run/php/php7.0-fpm.sock`改为`listen = 127.0.0.1:9000`。因为在 nginx 的配置中我们让 php 监听9000端口。然后重启 php-fpm (`/etc/init.d/php7.0-fpm restart`)，问题解决。  
+其它有用的信息：  
+nginx 的 log 文件在：`/var/log/nginx/error.log`、`/var/log/nginx/access.log`。  
 #### 安全因素
 我们还需要在 nginx 这一层判断一下访问的 PHP 文件是否存在，避免出现因为 php.ini 开启了 cgi.fix_pathinfo=1 导致任意后缀文件都能通过 PHP 解释器解析产生的可能引发的安全问题。虽然这个漏洞在高版本 PHP (>=5.3.9) 已经被补上，但是还是需要注意这时候我们可以在负责 php 的 location 块增加一个 try_files 来解决。修改后的配置如下：
 ```
