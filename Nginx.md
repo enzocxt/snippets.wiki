@@ -253,6 +253,8 @@ location ~ \.php$ {
 修改 php 的配置之后，还是可能出现`502 Bad Gateway`错误。这个错误的原因是 php-fpm 的设置没有监听本地9000端口。在 php-fpm 的配置文件`/etc/php/7.0/fpm/pool.d/www.conf`中将`listen = /run/php/php7.0-fpm.sock`改为`listen = 127.0.0.1:9000`。因为在 nginx 的配置中我们让 php 监听9000端口。然后重启 php-fpm (`/etc/init.d/php7.0-fpm restart`)，问题解决。  
 其它有用的信息：  
 nginx 的 log 文件在：`/var/log/nginx/error.log`、`/var/log/nginx/access.log`。  
+`502 Bad Gateway`在`error.log`文件中的错误是:  
+`... connect() failed (111: Connection refused) while connecting to upstream, client: ...`  
 #### 安全因素
 我们还需要在 nginx 这一层判断一下访问的 PHP 文件是否存在，避免出现因为 php.ini 开启了 cgi.fix_pathinfo=1 导致任意后缀文件都能通过 PHP 解释器解析产生的可能引发的安全问题。虽然这个漏洞在高版本 PHP (>=5.3.9) 已经被补上，但是还是需要注意这时候我们可以在负责 php 的 location 块增加一个 try_files 来解决。修改后的配置如下：
 ```
