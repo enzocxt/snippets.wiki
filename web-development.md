@@ -1,3 +1,18 @@
+### get book info from MySQL
+```javascript
+$.ajax({
+  cache: false,
+  type: "GET",
+  dataType: "html",
+  url: "/luminocity/book_info.php",		// for localhost
+  data: "book="+hashes[1]+"&type="+hashes[2],
+  success: function(resultdata) {
+    var thissection = $(".description");
+    thissection.html(resultdata);
+  }
+})
+```
+
 ### 上传图片
 <html>
 <head>
