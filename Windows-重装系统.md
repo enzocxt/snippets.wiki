@@ -5,6 +5,7 @@
 当然也可以到bios里面去设置来解决。。。  
 __这种办法已经否定，无法修改IDE__
 #### 2. UEFI 可扩展固件接口
-参考链接：[1](https://support.hp.com/cn-zh/document/c02788038)，[2](https://jingyan.baidu.com/article/a3aad71adb7bf9b1fb009631.html)
+参考链接：[惠普官方](https://support.hp.com/cn-zh/document/c02788038)，[UEFI引导系统] (https://jingyan.baidu.com/article/a3aad71adb7bf9b1fb009631.html)
+
 2008 年末推出的带有 HP 统一可扩展固件接口 (UEFI) 的 HP 笔记本电脑，可以将 BIOS 配置为指定电脑访问可用的可启动硬件设备的顺序。  
 最常见的可启动设备是内置硬盘、外置 USB 驱动器、CD/DVD ROM 驱动器和网络适配器。 在检查每个设备的所需可启动文件的过程中，如果某个设备出现故障，计算机会确认是否有另一个设备可用。
