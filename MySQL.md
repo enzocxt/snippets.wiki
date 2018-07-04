@@ -8,7 +8,7 @@ Mac OS系统中使用Excel直接将文件保存成csv文件会有中文编码问
 ```
 mysql> CREATE DATABASE luminocity;
 mysql> use luminocity;
-mysql> CREATE TABLE book_info(id int(11), abbr varchar(255), serial_number int(11), book_name varchar(255), author varchar(255), compile varchar(255), interpretor varchar(255), publish_date date, overprint_date date, num_of_volumes varchar(255), language varchar(255), binding_style varchar(255), size varchar(255), num_of_pages varchar(255), num_of_images varchar(255), ISBN varchar(255), price varchar(255), abstract text, info_of_author text, remark varchar(255));
+mysql> CREATE TABLE book_info(id int(11), abbr varchar(255), tag varchar(255), title varchar(255), subtitle varchar(255), author varchar(255), compile varchar(255), interpreter varchar(255), publish_date date, overprint_date varchar(255), num_of_volumes varchar(255), language varchar(255), binding_style varchar(255), size varchar(255), num_of_pages int(11), num_of_bw_images int(11), num_of_color_images int(11), ISBN varchar(255), price float(6,2), abstract text, info_of_author text, remark varchar(255));
 Query OK, 0 rows affected (0.01 sec)
 
 mysql> LOAD DATA LOCAL INFILE '/home/tao/web/www/demoooi/luminocity_info_0609.csv'
