@@ -1,3 +1,6 @@
+### www-data 用户/组
+在 debian/ubuntu 上，www-data是默认运行web服务的用户/组，一般在通过apt安装web服务程序时生成。搭建web服务的文件夹/文件一般要设置成www-data的。
+
 ### get book info from MySQL
 ```javascript
 $.ajax({
