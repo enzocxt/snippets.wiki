@@ -39,10 +39,11 @@ There are three types of modules in Python.
 3. packages - a directory in file system having a special file __init__.py (that makes it recognizable as a package by Python interpreter), containing Python modules or packages
 ### SSH
 #### 连接到远程服务器
+```
 # log in rem80ofL1note server
 $ ssh tao@robin.arts.kuleuven.be
 # password: T80ofL1n
-
+```
 可能会出现无法将该远程地址加入到 ssh 的 hosts 中，检查 known_hosts 文件的权限  
 解决：`$ chmod 0600 ~/.ssh/known_hosts`  
 ssh 可以直接用命令 exit 退出  
