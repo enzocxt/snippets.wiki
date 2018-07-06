@@ -214,8 +214,8 @@ server {
         index index.html;
 }
 ```
-这样配置的话，例如当你访问｀www.showzeng.cn/google/｀时，nginx 就会去 website 目录下的 google 文件夹下寻找到 index.html 并把 google 页面返回，同理，访问｀www.showzeng.cn/zhihu/｀时，会寻找到 zhihu 文件夹下的 index.html 并把 zhihu 页面返回。  
-而在 zhihu、google 、fenghuang 文件夹的同级目录上，再添加你的域名首页 index.html 时，访问 www.example.com 时就会返回了。  
+这样配置的话，例如当你访问`www.showzeng.cn/google/`时，nginx 就会去 website 目录下的 google 文件夹下寻找到 index.html 并把 google 页面返回，同理，访问`www.showzeng.cn/zhihu/`时，会寻找到 zhihu 文件夹下的 index.html 并把 zhihu 页面返回。  
+而在 zhihu、google 、fenghuang 文件夹的同级目录上，再添加你的域名首页 index.html 时，访问`www.example.com`时就会返回了。  
 这里唯一美中不足的是，访问域名中`www.showzeng.cn/zhihu`末尾会自动加上 / ，在浏览器中按 F12 调试会发现`www.showzeng.cn/zhihu`为 301 状态码，因为 index.html 是在 zhihu/ 文件夹下，所以在搜索过程中会重定向到`www.showzeng.cn/zhihu/`，起初我是接受不了的，那一 / 看起来太难受了，但是只要一想到要一个一个 location 字段去匹配，我一下子就接受了。    
 #### Errors
 `$ nginx`初次运行会出现如下错误  
