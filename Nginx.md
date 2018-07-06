@@ -180,7 +180,8 @@ server {
 
 Nginx 配置的核心是定义要处理的 URL 以及如何响应这些 URL 请求，即定义一系列的虚拟服务器（Virtual Servers）控制对来自特定域名或者 IP 的请求的处理。  
 每一个虚拟服务器定义一系列的 location 控制处理特定的 URI 集合。每一个 location 定义了对映射到自己的请求的处理场景，可以返回一个文件或者代理此请求。  
-复制默认设置文件 default 来创建一份配置给新的网站  
+#### 流程
+1. 复制默认设置文件 default 来创建一份配置给新的网站  
 ```
 $ cd /etc/nginx/sites-available/
 $ cp default demoooi.cc
@@ -189,7 +190,7 @@ $ cp default demoooi.cc
 ```
 $ ln -s /etc/nginx/sites-available/demoooi.com /etc/nginx/sites-enabled/demoooi.cc
 ```
-修改新站点配置: `listen 80 default_server`;  
+2. 修改新站点配置: `listen 80 default_server`;  
 改成: `listen 80`; 注意: default_server 是设置默认站点的，我们新建立的站点不需要  
 `root /var/www/html`改成: `root /web/www/demoooi`  (写你自己的网站目录)  
 `server_name _;`改成：`server_name demoooi.cc www.demoooi.cc`（加上 www.demoooi.cc 保证访问带 www 的网址时也能使用该配置）
