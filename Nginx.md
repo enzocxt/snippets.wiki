@@ -159,7 +159,7 @@ server {
         }
 }
 ```
-需要注意的是 http 上下文里的 server 上下文。这里的 root 字段最好写在 location 字段的外边，防止出现无法加载 css、js 的情况。因为 css、js 的加载并__不是自动__的，nginx 无法执行，需要额外的配置来返回资源，所以，对于静态页面的部署，这样做是最为方便的。  
+需要注意的是 http 上下文里的 server 上下文。这里的 root 字段最好写在 location 字段的外边，防止出现无法加载 css、js 的情况。因为 css、js 的加载并不是自动的，nginx 无法执行，需要额外的配置来返回资源，所以，对于静态页面的部署，这样做是最为方便的。  
 
 这里对 root 作进一步解释，例如在服务器上有`/home/zhihu/`目录，其下有`index.html`文件和`css/`以及`img/`，`root /home/zhihu/;`就指定服务器加载资源时是在`/home/zhihu/`下查找。  
 
@@ -176,7 +176,7 @@ server {
         }
 }
 ```
-此时，访问｀www.example.com/zhihu｀就会加载 zhihu.html 出来了。由于 location 的精确匹配，只有访问`www.example.com/zhihu`这个路由时才会正确响应，而且此时要通过 rewrite 正则匹配，把`/zhihu`解析替换成换来的`/`。
+此时，访问`www.example.com/zhihu`就会加载 zhihu.html 出来了。由于 location 的精确匹配，只有访问`www.example.com/zhihu`这个路由时才会正确响应，而且此时要通过 rewrite 正则匹配，把`/zhihu`解析替换成换来的`/`。
 
 Nginx 配置的核心是定义要处理的 URL 以及如何响应这些 URL 请求，即定义一系列的虚拟服务器（Virtual Servers）控制对来自特定域名或者 IP 的请求的处理。  
 每一个虚拟服务器定义一系列的 location 控制处理特定的 URI 集合。每一个 location 定义了对映射到自己的请求的处理场景，可以返回一个文件或者代理此请求。  
