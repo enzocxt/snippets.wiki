@@ -156,6 +156,16 @@ $ ps -ef | grep nginx
 UID        PID  PPID  C STIME TTY          TIME CMD
 enzocxt   4534  2877  0 15:22 pts/18   00:00:00 grep --color=auto nginx
 ```
+#### dpkg
+查看安装包的相关文件
+```shell
+$ dpkg -S nginx
+nginx-common: /etc/logrrotate.d/ngnx
+nginx-common: /etc/nginx/snippets
+...
+nginx-common: /etc/init.d/nginx
+...
+```
 ### 用户
 #### 查看用户所在的组
 ```shell
