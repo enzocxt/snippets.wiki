@@ -192,13 +192,13 @@ $ ln -s /etc/nginx/sites-available/demoooi.com /etc/nginx/sites-enabled/demoooi.
 ```
 2. 修改新站点配置: `listen 80 default_server`;  
 改成: `listen 80`; 注意: default_server 是设置默认站点的，我们新建立的站点不需要  
-`root /var/www/html`改成: `root /web/www/demoooi`  (写你自己的网站目录)  
+`root /var/www/html`改成: `root /home/tao/web/www/demoooi`  (写你自己的网站目录)  
 `server_name _;`改成：`server_name demoooi.cc www.demoooi.cc`（加上 www.demoooi.cc 保证访问带 www 的网址时也能使用该配置）
 ```
 server {
         listen 80;
         server_name demoooi.cc www.demoooi.cc;
-        root /web/www/demoooi/;
+        root /home/taoweb/www/demoooi/;
         ...
 }
 ```  
