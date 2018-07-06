@@ -65,17 +65,21 @@ Ubuntu apt-get 安装后的默认文件结构：
 #### 配置
 [配置参考链接](https://lufficc.com/blog/nginx-for-beginners)  
 nginx.conf 中的配置信息，根据其逻辑上的意义，进行了分类，也就是分成了多个作用域，或者称之为配置指令上下文。不同的作用域含有一个或者多个配置项。其中每个配置项由配置指令和指令参数构成，形成一个键值对。  
+Nginx 默认是由 www-data 用户执行的，将这里改成其它用户然后重启，则 Nginx 就将在另一个用户状态下运行。如果网络需要访问某个特定用户权限的文件，则可以让 Nginx 在该用户状态下执行。  
 ```
 user www-data;    # 运行 nginx 的所属组和所有者
 worker_processes 1;    # 开启一个 nginx 工作进程,一般 CPU 几核就写几
 pid /run/nginx.pid;    # pid 路径
-
+```
+事件参数
+```
 events {
         worker_connections 768;    # 一个进程能同时处理 768 个请求
         # multi_accept on;
 }
-
-# 与提供 http 服务相关的配置参数，一般默认配置就可以，主要配置在于 http 上下文里的 server 上下文
+```
+与提供 http 服务相关的配置参数，一般默认配置就可以，主要配置在于 http 上下文里的 server 上下文。
+```
 http {
         ##
         # Basic Settings
@@ -117,8 +121,10 @@ http {
                         try_files index.html =404;
                 }
 }
+```
 
-# 邮箱的配置，因为用不到，所以把这个 mail 上下文给注释掉
+邮箱的配置，因为用不到，所以把这个 mail 上下文给注释掉
+```
 #mail {
 #       # See sample authentication script at:
 #       # http://wiki.nginx.org/ImapAuthenticateWithApachePhpScript
@@ -140,7 +146,8 @@ http {
 #       }
 #}
 ```
-这里需要注意的是 http 上下文里的 server 上下文。
+
+__关键配置__  
 ```
 server {
         listen 80;               # 监听本机所有 ip 上的 80 端口
@@ -152,9 +159,9 @@ server {
         }
 }
 ```
-这里的 root 字段最好写在 location 字段的外边，防止出现无法加载 css、js 的情况。因为 css、js 的加载并__不是自动__的，nginx 无法执行，需要额外的配置来返回资源，所以，对于静态页面的部署，这样做是最为方便的。  
+需要注意的是 http 上下文里的 server 上下文。这里的 root 字段最好写在 location 字段的外边，防止出现无法加载 css、js 的情况。因为 css、js 的加载并__不是自动__的，nginx 无法执行，需要额外的配置来返回资源，所以，对于静态页面的部署，这样做是最为方便的。  
 
-这里对 root 作进一步解释，例如在服务器上有`/home/zhihu/`目录，其下有 index.html 文件和 css/ 以及 img/，`root /home/zhihu/;`就指定服务器加载资源时是在`/home/zhihu/`下查找。  
+这里对 root 作进一步解释，例如在服务器上有`/home/zhihu/`目录，其下有`index.html`文件和`css/`以及`img/`，`root /home/zhihu/;`就指定服务器加载资源时是在`/home/zhihu/`下查找。  
 
 其次，location 后的匹配分多种，其各种分配方式优先级也各不相同。这里列举一精确匹配的例子：
 ```
