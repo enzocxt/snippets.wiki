@@ -166,6 +166,37 @@ nginx-common: /etc/nginx/snippets
 nginx-common: /etc/init.d/nginx
 ...
 ```
+
+#### screen
+只要Screen本身没有终止，在其内部运行的会话都可以恢复。这一点对于远程登录的用户特别有用——即使网络连接中断，用户也不会失去对已经打开的命令行会话的控制。只要再次登录到主机上执行screen -r就可以恢复会话的运行。同样在暂时离开的时候，也可以执行分离命令detach，在保证里面的程序正常运行的情况下让Screen挂起（切换到后台）。
+
+**创建一个新的窗口**  
+直接启动screen的会话没有名字,推荐为每个screen会话取一个名字：
+```shell
+$ screen -S first
+```
+在screen命令之后加入参数，直接打开指定程序，如：
+```shell
+$ screen vi some.txt
+```
+screen创建一个执行vi some.txt的单窗口会话，退出vi 将退出该窗口/会话。  
+如果要暂时断开会话，而在之后重新链接的话，可以使用`Ctrl+a d`，screen 会给出detached提示。
+
+**查看窗口和窗口名称**  
+```shell
+$ screen -ls  // 显示已经创建的screen终端
+There are screens on:
+2433.pts-3.linux    (2013年10月20日 16时48分59秒)    (Detached)
+2428.pts-3.linux    (2013年10月20日 16时48分05秒)    (Detached)
+2284.pts-3.linux    (2013年10月20日 16时14分55秒)    (Detached)
+2276.pts-3.linux    (2013年10月20日 16时13分18秒)    (Detached)
+4 Sockets in /var/run/screen/S-root.
+```
+**重新连接会话**  
+```shell
+$ screen -r 2433
+```
+
 ### 用户
 #### 查看用户所在的组
 ```shell
