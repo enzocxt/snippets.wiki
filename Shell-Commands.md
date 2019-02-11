@@ -231,6 +231,18 @@ gpasswd -d tao users
 
 # 添加新用户：(# 是 root 用户的命令行提示符)
 adduser tao (密码是 1121007)
+
+# 添加用户组
+$ sudo groupadd leiden
+[sudo] password for tao:
+# 添加已有用户到已有用户组，使此用户组成为该用户的附加用户组，可以使用带`-a`参数的`usermod`指令。
+# `-a`代表`append`，也就是将用户添加到新用户组中而不必离开原有的其他用户组。不过需要与 -G 选项配合使用
+$ sudo usermod -a -G leiden kris
+# 而如果仅仅使用`-G`则会使已有用户离开所有组只加入到新添加的用户组。
+
+如果要同时将用户的主要用户组修改，则直接使用`-g`选项
+$ sudo usermod -a -G leiden kris
+
 # 把用户添加到 sudo 组
 usermod -aG sudo tao
 # 使用 su 命令切换到新用户
