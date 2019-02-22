@@ -259,3 +259,32 @@ $ sudo chown tao:tao /home/tao/.ssh/authorized_keys
 # 更改权限
 $ sudo chmod 644 authorized_keys
 ```
+
+**bug**: 如果刚刚将一个用户添加到某个组， 用groups命令查看，会显示有这个组，但是用id命令查看则没有。而且在执行写文件操作时会出错。
+```
+enzocxt@Ubuntu-KUL:~$ sudo groupadd nsbt
+enzocxt@Ubuntu-KUL:~$ sudo usermod -aG nsbt enzocxt
+enzocxt@Ubuntu-KUL:~$ sudo usermod -aG nsbt tao
+enzocxt@Ubuntu-KUL:~$ sudo chown root:nsbt /home/nsbt
+enzocxt@Ubuntu-KUL:~$ sudo chmod 775 /home/nsbt
+enzocxt@Ubuntu-KUL:~$ ls -al /home
+total 24
+drwxr-xr-x  6 root    root     4096 Feb 22 16:17 .
+drwxr-xr-x 24 root    root     4096 Feb  8 06:12 ..
+drwxrwxrwx  4 root    aardvark 4096 Mar  7  2018 aardvark
+drwxr-xr-x 61 enzocxt enzocxt  4096 Feb 21 22:37 enzocxt
+drwxrwxr-x  2 root    nsbt     4096 Feb 22 16:17 nsbt
+drwxr-xr-x 32 tao     tao      4096 Sep  7 09:51 tao
+enzocxt@Ubuntu-KUL:/home/nsbt$ cp ../enzocxt/.viminfo ./
+cp: cannot create regular file './.viminfo': Permission denied
+enzocxt@Ubuntu-KUL:/home$ id
+uid=1000(enzocxt) gid=1000(enzocxt) groups=1000(enzocxt),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),113(lpadmin),128(sambashare),129(docker),1001(aardvark)
+enzocxt@Ubuntu-KUL:/home$ grep 'nsbt' /etc/group
+nsbt:x:1003:enzocxt,tao
+```
+Doing `su` to your own user gives you the new group affiliation:
+```
+enzocxt@Ubuntu-KUL:/home$ id
+uid=1000(enzocxt) gid=1000(enzocxt) groups=1000(enzocxt),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),113(lpadmin),128(sambashare),129(docker),1001(aardvark),1003(nsbt)
+```
+然后就可以执行写操作了，[参考](https://askubuntu.com/questions/455000/group-permissions-allow-but-still-get-permission-denied)
