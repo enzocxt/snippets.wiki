@@ -288,3 +288,17 @@ enzocxt@Ubuntu-KUL:/home$ id
 uid=1000(enzocxt) gid=1000(enzocxt) groups=1000(enzocxt),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),113(lpadmin),128(sambashare),129(docker),1001(aardvark),1003(nsbt)
 ```
 然后就可以执行写操作了，[参考](https://askubuntu.com/questions/455000/group-permissions-allow-but-still-get-permission-denied)
+
+#### 组内成员共享full permission的文件夹内，如何保证每个成员执行操作的文件的属性和文件夹属性相同？
+由`nsbt`组的成员`enzocxt`拷贝进`/home/nsbt`文件夹的文件的所有者和组都是`enzocxt`。而文件夹`/home/nsbt`的所有者为`root`组为`nsbt`。
+```
+enzocxt@Ubuntu-KUL:/home$ ls -al
+total 24
+drwxr-xr-x  6 root    root     4096 Feb 22 16:17 .
+drwxr-xr-x 24 root    root     4096 Feb  8 06:12 ..
+drwxr-xr-x 61 enzocxt enzocxt  4096 Feb 22 16:23 enzocxt
+drwxrwxr-x  2 root    nsbt     4096 Feb 22 16:56 nsbt
+drwxr-xr-x 32 tao     tao      4096 Sep  7 09:51 tao
+enzocxt@Ubuntu-KUL:/home/nsbt$ ls -al
+-rw-rw-r-- 1 enzocxt enzocxt 133563 Feb 22 16:56 tutorial.pdf
+```
