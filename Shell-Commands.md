@@ -42,7 +42,7 @@ There are three types of modules in Python.
 ```
 # log in rem80ofL1note server
 $ ssh tao@robin.arts.kuleuven.be
-# password: T80ofL1n
+# password: 
 ```
 可能会出现无法将该远程地址加入到 ssh 的 hosts 中，检查 known_hosts 文件的权限  
 解决：`$ chmod 0600 ~/.ssh/known_hosts`  
